@@ -125,23 +125,23 @@
 ```
 После подготовки конфигурационных файлов был выполнен запуск окружения с помощью docker-compose.
 
-![Запущенные контейнеры](/https://github.com/may-na/ComputerNetworks/edit/main/Lab2/README.md#:~:text=1.png)
+![Запущенные контейнеры](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/1.png)
 
 Все контейнеры успешно перешли в состояние Up, что свидетельствует о корректном запуске сервисов.
 
 Далее была выполнена инициализация Nextcloud через веб-интерфейс, доступный по адресу http://localhost:8080. На данном этапе создаётся учётная запись администратора, а также происходит первичная настройка базы данных и служебных таблиц.
 
-![некстклауд](/2.png)
-![некстклауд](/2.1.png)
+![некстклауд](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/2.png)
+![некстклауд](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/2.1.png)
 
 После завершения установки была выполнена проверка наличия логов Nextcloud.
 
- ![логи](/3.png)
- ![логи](/4.png)
+ ![логи](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/3.png)
+ ![логи](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/4.png)
 
 Затем была выполнена проверка логов Promtail, чтобы убедиться, что нужный лог-файл был корректно подхвачен и отправляется в Loki.
 
- ![промтаил](/5.png)
+ ![промтаил](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/5.png)
 
 На этом этапе можно сделать вывод, что система логирования настроена корректно.
 
@@ -150,7 +150,7 @@
 
 Следующим шагом стала настройка мониторинга с использованием Zabbix. Для этого был выполнен вход в веб-интерфейс Zabbix по адресу http://localhost:8082 с использованием стандартных учётных данных Admin / zabbix. После успешной авторизации был выполнен переход в интерфейс системы мониторинга.
 
- ![забикс](/6.png)
+ ![забикс](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/6.png)
 
 
 В разделе Data Collection → Templates был импортирован шаблон template.yml, который описывает HTTP-проверку сервиса Nextcloud и обработку его состояния.
@@ -196,34 +196,34 @@ zabbix_export:
               name: 'Nextcloud is in maintenance mode'
               priority: DISASTER
 ```
-![промтаил](/7.png)
-![промтаил](/8.png)
-![промтаил](/9.png)
+![промтаил](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/7.png)
+![промтаил](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/8.png)
+![промтаил](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/9.png)
 
 Для корректной работы HTTP-проверки Nextcloud было необходимо разрешить обращение по имени nextcloud, после чего был создан хост и привязан импортированный шаблон.
 
-![10](/10.png)
-![11](/11.png)
-![12](/12.png)
+![10](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/10.png)
+![11](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/11.png)
+![12](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/12.png)
 
 После этого в разделе Monitoring - Latest Data появились данные о состоянии сервиса.
 
-![13](/13.png)
+![13](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/13.png)
 
 Для проверки работы триггеров был включён режим обслуживания (maintenance mode).
 
-![14](/14.png)
+![14](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/14.png)
 
 Zabbix корректно зафиксировал проблему.
 
-![15](/15.png)
+![15](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/15.png)
 
 После отключения режима обслуживания проблема была автоматически переведена в статус решённой.
 
 
-![16](/16.png)
+![16](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/16.png)
 
-![17](/17.png)
+![17](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/17.png)
 
 Это подтверждает корректную работу системы мониторинга и триггеров.
 
@@ -231,56 +231,56 @@ Zabbix корректно зафиксировал проблему.
 
 Для интеграции Grafana и Zabbix был установлен плагин alexanderzobnin-zabbix-app, после чего контейнер Grafana был перезапущен.
 
-![18](/18.png)
+![18](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/18.png)
 
 Далее был выполнен вход в Grafana по адресу http://localhost:3000.
  
-![19](/19.png)
+![19](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/19.png)
 
 В разделе Administration - Plugins был активирован плагин Zabbix.
 
-![20](/20.png)
+![20](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/20.png)
 
 После этого были добавлены источники данных Loki и Zabbix.
 
-![21](/21.png)
-![22](/22.png)
+![21](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/21.png)
+![22](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/22.png)
 
 В разделе Explore были проверены запросы к Loki и Zabbix, что позволило убедиться в корректном поступлении данных.
 
-![23](/23.png)
-![24](/24.png)
+![23](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/23.png)
+![24](https://github.com/may-na/ComputerNetworks/blob/main/Lab2https://github.com/may-na/ComputerNetworks/blob/main/Lab2/24.png)
 
 ## "Поиграться" с запросами
 
 В Loki были выполнены запросы с фильтрацией логов по ошибкам за расширенный временной диапазон.
 
-![25](/25.png)
+![25](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/25.png)
 
 Для Zabbix выполнен запрос к элементу Nextcloud: ping service, который возвращает текущее состояние сервиса (healthy / unhealthy). И проверка триггера, был включен maintenance mode, значение стало unhealthy, затем мод выкличили и снова стало healthy.
 
-![26](/26.png)
-![27](/27.png)
-![28](/28.png)
+![26](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/26.png)
+![27](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/27.png)
+![28](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/28.png)
 
 ## Построение Дашбордов
 
 Для создания дашбордов был использован раздел Dashboards - New Dashboard.
 
-![29](/29.png)
+![29](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/29.png)
 
 ### Zabbix состояния
 
 На основе значений healthy / unhealthy был создан дашборд в виде цветовой плашки, отражающей текущее состояние сервиса.
 
-![30](/30.png)
-![31](/31.png)
+![30](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/30.png)
+![31](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/31.png)
 
 ### Таблица логов Loki
 
 Для Loki был создан дашборд в виде таблицы, отображающей логи Nextcloud.
 
-![32](/32.png)
+![32](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/32.png)
 
 ## Ответы на вопросы
 
