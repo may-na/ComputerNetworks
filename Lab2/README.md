@@ -153,7 +153,7 @@
  ![забикс](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/6.png)
 
 
-В разделе Data Collection → Templates был импортирован шаблон template.yml, который описывает HTTP-проверку сервиса Nextcloud и обработку его состояния.
+В разделе Data Collection - Templates был импортирован шаблон template.yml, который описывает HTTP-проверку сервиса Nextcloud и обработку его состояния.
 
 ```yaml
 zabbix_export:
