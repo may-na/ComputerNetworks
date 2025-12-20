@@ -249,7 +249,7 @@ Zabbix корректно зафиксировал проблему.
 В разделе Explore были проверены запросы к Loki и Zabbix, что позволило убедиться в корректном поступлении данных.
 
 ![23](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/23.png)
-![24](https://github.com/may-na/ComputerNetworks/blob/main/Lab2https://github.com/may-na/ComputerNetworks/blob/main/Lab2/24.png)
+![24](https://github.com/may-na/ComputerNetworks/blob/main/Lab2/24.png)
 
 ## "Поиграться" с запросами
 
