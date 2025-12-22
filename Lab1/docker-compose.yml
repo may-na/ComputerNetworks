@@ -1,6 +1,6 @@
 services:
   pg-master:
-    build: .
+    build: ../Lab3
     image: postres:patroni
     container_name: pg-master
     restart: always
@@ -18,7 +18,7 @@ services:
     command: patroni /postgres0.yml
 
   pg-slave:
-    build: .
+    build: ../Lab3
     image: postres:patroni
     container_name: pg-slave
     restart: always

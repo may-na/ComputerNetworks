@@ -1,4 +1,4 @@
-# ЛР 3. HA Postgres Cluster
+# Лабораторная работа №1
 
 ## Цель работы
 
@@ -43,7 +43,7 @@ HAProxy используется как единая точка входа (entr
 Дополнительно устанавливаются зависимости, необходимые для работы Patroni,
 после чего создается Python virtualenv и устанавливается Patroni с поддержкой Zookeeper.
 
-[Dockerfile](./Dockerfile)
+[Dockerfile](Dockerfile)
 
 ### docker-compose.yml
 
@@ -55,7 +55,7 @@ HAProxy используется как единая точка входа (entr
 Каждая нода Postgres запускается с собственной конфигурацией Patroni
 (postgres0.yml и postgres1.yml).
 
-[docker-compose.yml](./docker-compose.yml)
+[docker-compose.yml](docker-compose.yml)
 
 
 Кластер был запущен командой:
@@ -87,8 +87,8 @@ docker logs zoo
 - любые попытки записи на slave завершаются ошибкой,
   так как она работает в режиме read-only
 
-[postgresql0](./postgres0.yml)
-[postgresql1](./postgres1.yml)
+[postgresql0](postgres0.yml)
+[postgresql1](postgres1.yml)
 
 ```bash
 psql -h 127.0.0.1 -p 5433 -U postgres -d postgres
@@ -116,7 +116,7 @@ psql -h 127.0.0.1 -p 5434 -U postgres -d postgres
 HAProxy настроен на регулярную проверку состояния нод через HTTP API Patroni
 (порт 8008). В качестве backend-серверов указаны обе ноды Postgres.
 
-[haproxy.cfg](./haproxy.cfg)
+[haproxy.cfg](haproxy.cfg)
 
 ![]<img width="1279" height="809" alt="image" src="https://github.com/user-attachments/assets/46289056-3d3c-4294-a67c-2f865802fa2b" />
 
@@ -125,7 +125,7 @@ HAProxy настроен на регулярную проверку состоя
 ![]<img width="1280" height="801" alt="image" src="https://github.com/user-attachments/assets/288a0647-4536-48f7-b851-221b41e387cc" />
 
 
-Обновим файл [docker-compose.yml](./docker-compose.yml). После перезапуска pg-slave снова станет master нодой:
+Обновим файл [docker-compose.yml](docker-compose.yml). После перезапуска pg-slave снова станет master нодой:
 
 pg-master:
 <img width="1280" height="792" alt="image" src="https://github.com/user-attachments/assets/16bde63d-9e34-4abb-b7bb-110e0f2a375b" />
